@@ -21,7 +21,7 @@ I++ OSS Hub 是[东南大学 I++ 俱乐部](https://github.com/ippclub)的开源
 
 | 项目 | 简介 | 状态 |
 |------|------|------|
-| [Blog2MD](https://github.com/ippclub/blog2md) | 跨平台 CLI，将博客结构化转换为 Markdown | 🟡 寻找合伙人 |
+| [Blog2MD](https://github.com/ippclub/) | 跨平台 CLI，将博客结构化转换为 Markdown | 🟡 寻找合伙人 |
 
 ## 本地运行
 
