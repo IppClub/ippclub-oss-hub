@@ -1,0 +1,138 @@
+name: 入孵申请 (RFC)
+description: 提交一个新项目的入孵提案，请认真填写每一项，这是评审的核心依据。
+title: "[RFC] <项目名称>"
+labels: ["rfc", "needs-review"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 欢迎提交入孵申请 👋
+
+        填写前，请先阅读[《如何提交入孵申请》](https://ippclub.github.io/ippclub-oss-hub/guide/rfc-guide)，了解各字段的填写标准。
+
+        请**认真填写每一项**，信息越充分，评审越顺利。
+
+  - type: input
+    id: project-name
+    attributes:
+      label: 项目名称
+      description: 你的项目叫什么？建议使用英文或中英混合，简短有力。
+      placeholder: 例如：Blog2MD
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: 解决的痛点
+      description: |
+        描述你在解决什么真实问题。请聚焦于问题本身，而非你的解决方案。
+        参考标准：问题的规模、受影响的人群、现有方案的不足。
+      placeholder: |
+        例如：我在整理技术博客时，需要将 100+ 篇文章导入本地 LLM 知识库，
+        手动复制粘贴需要数小时，且 Markdown 格式极不稳定，标题层级经常丢失...
+      render: markdown
+    validations:
+      required: true
+
+  - type: input
+    id: target-users
+    attributes:
+      label: 目标用户
+      description: 这个项目主要服务于哪类用户？
+      placeholder: 例如：需要构建个人知识库的技术博主、AI 研究者
+    validations:
+      required: true
+
+  - type: dropdown
+    id: primary-language
+    attributes:
+      label: 主要技术语言
+      description: 项目的核心编程语言是什么？
+      options:
+        - TypeScript / JavaScript
+        - Python
+        - Rust
+        - Go
+        - Java / Kotlin
+        - C / C++
+        - 其他（请在下方技术栈说明中注明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: tech-stack
+    attributes:
+      label: 技术栈说明
+      description: 详细说明主要框架、关键依赖库，以及选型理由。
+      placeholder: |
+        例如：
+        - 语言：TypeScript（类型安全，生态完善）
+        - 渲染：Playwright（支持 React SSR 动态页面，Cheerio 无法处理）
+        - HTML 解析：Turndown（成熟的 HTML→Markdown 转换库）
+      render: markdown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: current-progress
+    attributes:
+      label: 当前进度
+      description: 项目目前处于哪个阶段？
+      options:
+        - 💡 纯 Idea，尚无代码
+        - 🔬 有初步调研和技术方案
+        - 🧪 有可运行的 Demo / 原型
+        - 🚀 已有基础版本，寻求扩展支持
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: required-support
+    attributes:
+      label: 需要 I++ 俱乐部提供什么支持
+      description: 勾选你需要的支持类型（可多选），并在下方详细说明。
+      options:
+        - label: "🖥️ 算力资源（GPU / 高性能服务器）"
+        - label: "👥 人力资源（寻找合伙人 / 协作开发者）"
+        - label: "🎓 技术指导（架构评审 / 技术选型建议）"
+        - label: "🌐 基础设施（域名 / 托管 / CI 配额）"
+        - label: "📣 推广支持（社区曝光 / 文档协助）"
+
+  - type: textarea
+    id: support-details
+    attributes:
+      label: 所需支持的详细说明
+      description: 针对上面勾选的支持类型，给出具体说明（需要几个人？什么技能？需要多少算力？）
+      placeholder: |
+        例如：
+        - 人力：寻找 1 名具备 React 经验的前端同学，负责开发 Web 配置界面，
+          预计工作量 2-3 周。
+        - 算力：需要测试 text-embedding-3-small 模型，预计 GPU 使用 5 小时。
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: 补充信息（可选）
+      description: 原型仓库链接、参考资料、竞品分析、或任何你认为评审者需要了解的信息。
+      placeholder: "原型仓库：https://github.com/..."
+      render: markdown
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我已阅读[《如何提交入孵申请》](https://ippclub.github.io/ippclub-oss-hub/guide/rfc-guide)，了解各字段填写标准。
+          required: true
+        - label: 我同意以开源方式（MIT 或 Apache 2.0）发布本项目。
+          required: true
+        - label: 我理解入孵不代表俱乐部为项目最终成果背书，项目推进责任在于申请人。
+          required: true

@@ -1,0 +1,108 @@
+/**
+ * I++ OSS Hub — 自定义主题
+ * 科技感极简黑白绿配色
+ * 品牌绿: #00d084（高饱和科技绿）
+ */
+
+/* ─────────────────────────────────────────
+   品牌色变量（亮色 & 暗色模式均生效）
+───────────────────────────────────────── */
+:root {
+  --vp-c-brand-1: #00d084;
+  --vp-c-brand-2: #00b572;
+  --vp-c-brand-3: #009960;
+  --vp-c-brand-soft: rgba(0, 208, 132, 0.14);
+}
+
+/* ─────────────────────────────────────────
+   暗色模式背景（GitHub Dark 风格）
+───────────────────────────────────────── */
+.dark {
+  --vp-c-bg: #0d1117;
+  --vp-c-bg-soft: #161b22;
+  --vp-c-bg-mute: #1c2128;
+  --vp-c-bg-elv: #161b22;
+  --vp-sidebar-bg-color: #0d1117;
+  --vp-nav-bg-color: rgba(13, 17, 23, 0.88);
+}
+
+/* ─────────────────────────────────────────
+   Hero 区域：标题渐变效果
+───────────────────────────────────────── */
+.VPHero .name {
+  background: linear-gradient(135deg, #00d084 0%, #00ffa3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .VPHero .tagline {
+  color: rgba(235, 235, 235, 0.75);
+}
+
+/* ─────────────────────────────────────────
+   主按钮（Brand）样式
+───────────────────────────────────────── */
+.VPButton.medium.brand {
+  background-color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #000;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.VPButton.medium.brand:hover {
+  background-color: var(--vp-c-brand-2);
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 208, 132, 0.35);
+}
+
+/* ─────────────────────────────────────────
+   次级按钮（Alt）样式
+───────────────────────────────────────── */
+.VPButton.medium.alt {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.VPButton.medium.alt:hover {
+  background-color: var(--vp-c-brand-soft);
+  transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────
+   侧边栏活跃项
+───────────────────────────────────────── */
+.VPSidebarItem.is-active > .item .link {
+  color: var(--vp-c-brand-1);
+}
+
+/* ─────────────────────────────────────────
+   自定义滚动条（Webkit）
+───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 208, 132, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 208, 132, 0.6);
+}
