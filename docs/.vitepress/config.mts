@@ -15,6 +15,16 @@ export default defineConfig({
   // 清理 URL，/guide/index.html → /guide/
   cleanUrls: true,
 
+  // ──────────────── Head（Favicon & SEO）────────────────
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/ippclub-oss-hub/logo.svg' }],
+    ['link', { rel: 'shortcut icon', href: '/ippclub-oss-hub/logo.svg' }],
+    ['meta', { name: 'theme-color', content: '#00d084' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'I++ OSS Hub' }],
+    ['meta', { property: 'og:description', content: '东南大学 I++ 俱乐部开源孵化器 — 技术创新的放大器' }],
+  ],
+
   themeConfig: {
     logo: { src: '/logo.svg', alt: 'I++ OSS Hub Logo' },
 

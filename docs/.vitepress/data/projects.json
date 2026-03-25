@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Blog2MD",
+    "description": "一个跨平台 CLI 工具，将博客网站结构化地转换为标准 Markdown 格式，便于接入大模型（LLM）知识库进行向量化检索。支持动态渲染页面（React SSR），完整保留标题层级、代码块、图片链接等语义信息。",
+    "tags": ["TypeScript", "CLI", "工具类"],
+    "status": "寻找合伙人（前端交互）",
+    "status_type": "recruiting",
+    "repo_link": "https://github.com/ippclub/blog2md"
+  }
+]

@@ -1,6 +1,6 @@
 /**
  * I++ OSS Hub — 自定义主题
- * 科技感极简黑白绿配色
+ * 科技感极简黑白绿配色（参考 GitHub Dark / Vercel 美学）
  * 品牌绿: #00d084（高饱和科技绿）
  */
 
@@ -8,36 +8,100 @@
    品牌色变量（亮色 & 暗色模式均生效）
 ───────────────────────────────────────── */
 :root {
+  /* 品牌绿 */
   --vp-c-brand-1: #00d084;
   --vp-c-brand-2: #00b572;
   --vp-c-brand-3: #009960;
-  --vp-c-brand-soft: rgba(0, 208, 132, 0.14);
+  --vp-c-brand-soft: rgba(0, 208, 132, 0.1);
+
+  /* 卡片 & 布局 */
+  --ipp-card-radius: 10px;
+  --ipp-card-border: 1px solid var(--vp-c-divider);
+  --ipp-card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* 字体 */
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
 }
 
 /* ─────────────────────────────────────────
-   暗色模式背景（GitHub Dark 风格）
+   暗色模式：GitHub Dark #0d1117 风格
 ───────────────────────────────────────── */
 .dark {
   --vp-c-bg: #0d1117;
   --vp-c-bg-soft: #161b22;
   --vp-c-bg-mute: #1c2128;
   --vp-c-bg-elv: #161b22;
+  --vp-c-divider: #30363d;
   --vp-sidebar-bg-color: #0d1117;
-  --vp-nav-bg-color: rgba(13, 17, 23, 0.88);
+  --vp-nav-bg-color: rgba(13, 17, 23, 0.85);
+
+  /* 暗色下稍微加强阴影对比 */
+  --ipp-card-shadow-hover: 0 8px 28px rgba(0, 208, 132, 0.08);
 }
 
 /* ─────────────────────────────────────────
-   Hero 区域：标题渐变效果
+   Nav：毛玻璃悬浮效果
+───────────────────────────────────────── */
+.VPNav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .VPNavBar {
+  border-bottom-color: #30363d;
+}
+
+/* ─────────────────────────────────────────
+   Hero 区域：大标题渐变 + 竖向排布优化
 ───────────────────────────────────────── */
 .VPHero .name {
-  background: linear-gradient(135deg, #00d084 0%, #00ffa3 100%);
+  background: linear-gradient(130deg, #00d084 10%, #00ffa3 60%, #7affd4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
+.VPHero .text {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.VPHero .tagline {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
 .dark .VPHero .tagline {
-  color: rgba(235, 235, 235, 0.75);
+  color: rgba(230, 237, 243, 0.72);
+}
+
+/* ─────────────────────────────────────────
+   Feature Blocks（首页三大特性块）
+───────────────────────────────────────── */
+.VPFeature {
+  border-radius: var(--ipp-card-radius) !important;
+  border: var(--ipp-card-border) !important;
+  background: var(--vp-c-bg-soft) !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease !important;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1) !important;
+  box-shadow: var(--ipp-card-shadow-hover) !important;
+  transform: translateY(-4px) !important;
+}
+
+.VPFeature .icon {
+  font-size: 2rem;
+}
+
+.VPFeature .title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* ─────────────────────────────────────────
@@ -49,10 +113,11 @@
   color: #000;
   font-weight: 700;
   letter-spacing: 0.02em;
+  border-radius: 8px;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    transform 0.1s ease,
+    transform 0.12s ease,
     box-shadow 0.2s ease;
 }
 
@@ -60,7 +125,7 @@
   background-color: var(--vp-c-brand-2);
   border-color: var(--vp-c-brand-2);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 208, 132, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 208, 132, 0.4);
 }
 
 /* ─────────────────────────────────────────
@@ -69,9 +134,10 @@
 .VPButton.medium.alt {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
+  border-radius: 8px;
   transition:
     background-color 0.2s ease,
-    transform 0.1s ease;
+    transform 0.12s ease;
 }
 
 .VPButton.medium.alt:hover {
@@ -80,18 +146,73 @@
 }
 
 /* ─────────────────────────────────────────
-   侧边栏活跃项
+   侧边栏优化
 ───────────────────────────────────────── */
 .VPSidebarItem.is-active > .item .link {
   color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.dark .VPSidebar {
+  border-right-color: #30363d;
+}
+
+/* ─────────────────────────────────────────
+   正文内容区：代码块、引用框优化
+───────────────────────────────────────── */
+.vp-doc code:not(pre code) {
+  background: var(--vp-c-bg-mute);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+  color: var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.dark .vp-doc code:not(pre code) {
+  background: #1c2128;
+  color: #7ee7b8;
+}
+
+.vp-doc blockquote {
+  border-left-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ─────────────────────────────────────────
+   表格美化
+───────────────────────────────────────── */
+.vp-doc table {
+  border-radius: 8px;
+  overflow: hidden;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-mute);
+  color: var(--vp-c-text-1);
+  font-weight: 700;
+}
+
+.dark .vp-doc th {
+  background: #1c2128;
+}
+
+/* ─────────────────────────────────────────
+   Logo 图片优化（防止暗色模式发白）
+───────────────────────────────────────── */
+.VPNavBarTitle .logo {
+  border-radius: 6px;
 }
 
 /* ─────────────────────────────────────────
    自定义滚动条（Webkit）
 ───────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -99,10 +220,19 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 208, 132, 0.3);
+  background-color: rgba(0, 208, 132, 0.25);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 208, 132, 0.6);
+  background-color: rgba(0, 208, 132, 0.55);
+}
+
+/* ─────────────────────────────────────────
+   响应式：移动端优化
+───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .VPHero .tagline {
+    font-size: 0.95rem;
+  }
 }
