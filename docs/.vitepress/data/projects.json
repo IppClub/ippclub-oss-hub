@@ -6,5 +6,85 @@
     "status": "寻找合伙人（前端交互）",
     "status_type": "recruiting",
     "repo_link": "https://github.com/ippclub/blog2md"
+  },
+  {
+    "name": "Dora SSR",
+    "description": "跨平台游戏引擎，内置 Web IDE，提供便捷的游戏开发和编程学习环境，适用于移动设备、嵌入式设备和掌上游戏机的游戏开发。[已捐赠开放原子开源基金会](https://www.openatom.org/project/RJHufNnSKtDZ)。",
+    "tags": ["Game Development", "Game Engine", "Web IDE", "Lua"],
+    "status": "已毕业",
+    "status_type": "graduated",
+    "repo_link": "https://github.com/IppClub/Dora-SSR"
+  },
+  {
+    "name": "NcatBot",
+    "description": "基于 NapCat 的 QQ 机器人框架，提供丰富的 API 接口和插件系统，支持多种消息类型和事件处理。",
+    "tags": ["Bot", "QQ", "Framework", "API"],
+    "status": "已毕业",
+    "status_type": "graduated",
+    "repo_link": "https://github.com/ncatbot/NcatBot"
+  },
+  {
+    "name": "Dora Wa",
+    "description": "Wa 语言与 Dora SSR 游戏引擎的绑定项目，使 Wa 语言能够集成到 Dora SSR 引擎中进行游戏开发。",
+    "tags": ["Game Development", "Wa", "Language Binding"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/Dora-Wa"
+  },
+  {
+    "name": "Dora Story",
+    "description": "为 Dora SSR 引擎开发的视觉小说游戏框架，提供完整的视觉小说游戏开发支持。",
+    "tags": ["Game Development", "Visual Novel", "Framework"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/Dora-Story"
+  },
+  {
+    "name": "Dora Demo",
+    "description": "Dora SSR 引擎的游戏示例项目，展示引擎的各项功能和使用方法。",
+    "tags": ["Game Projects", "Example", "Demo"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/Dora-Demo"
+  },
+  {
+    "name": "LSD - Luv Sense Digital",
+    "description": "开发中的 RTT（即时战术）动作冒险游戏。",
+    "tags": ["Game Projects", "RTT", "Action Adventure"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/LSD"
+  },
+  {
+    "name": "LSD Doc",
+    "description": "《Luv Sense Digital》的游戏设计文档和官方网站项目。",
+    "tags": ["Game Projects", "Documentation", "Website"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/LSD-doc"
+  },
+  {
+    "name": "YueScript",
+    "description": "强大且简洁的编程语言，编译为 Lua 代码，提供更优雅的语法和更多语言特性。",
+    "tags": ["Programming Languages", "Lua", "Compiler"],
+    "status": "孵化中",
+    "status_type": "incubating",
+    "repo_link": "https://github.com/IppClub/YueScript"
+  },
+  {
+    "name": "YarnFlow",
+    "description": "基于 Lua 的游戏交互式故事脚本系统，支持复杂的剧情分支和对话管理。",
+    "tags": ["Programming Languages", "Lua", "Story System", "Game Script"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/YarnFlow"
+  },
+  {
+    "name": "NCatBot-LLM Plugin",
+    "description": "适用于 NCatBot 的 LLM 聊天插件，提供增强的大语言模型交互能力。",
+    "tags": ["Chat Plugin", "LLM", "AI", "Bot"],
+    "status": "活跃开发中",
+    "status_type": "active",
+    "repo_link": "https://github.com/IppClub/ncatbot-catcat"
   }
 ]
